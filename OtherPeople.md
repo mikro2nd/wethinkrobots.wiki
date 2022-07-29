@@ -15,3 +15,7 @@ The **language** should provide:
 * **decomposition** -- how do I break down my thoughts into mind-sized pieces?
 * **recomposition** -- how do I glue pieces together?
 * **readability** -- what do these words mean?
+
+### Alan Kay
+
+[Simple things should be simple, complex things should be possible](https://www.quora.com/What-is-the-story-behind-Alan-Kay-s-adage-Simple-things-should-be-simple-complex-things-should-be-possible/answer/Alan-Kay-11)
