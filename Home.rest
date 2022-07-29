@@ -1,5 +1,5 @@
-*Is this the real life?\
-Is this just fantasy...*
+*Is this the real life?*
+*Is this just fantasy...*
 
 We have feelings about how people get taught to programme, and we have some hypotheses about how to go about fixing that. Our strategy is to approach the problem incrementally and in a test-driven fashion.
 
