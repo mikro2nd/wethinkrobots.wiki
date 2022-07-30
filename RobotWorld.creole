@@ -6,9 +6,9 @@ The platform is a playground for some robots, where robots can be commanded/scri
 
 We imagine revealing the world gradually, layer by layer, as students become familiar with the basic programming constructs that the world introduces to them at each stage.
 
-*Easter Eggs. There should be Easter Eggs!*
+//Easter Eggs. There should be Easter Eggs!//
 
-*My very strong intuition is that the platform should be written in the same programming language as the bots get scripted in. We want more adventurous students to be able to tear the lid off the box and poke around the inside.*
+//My very strong intuition is that the platform should be written in the same programming language as the bots get scripted in. We want more adventurous students to be able to tear the lid off the box and poke around the inside.//
 
 = The World
 There's a world (a 2D plane). It contains Obstacles (impassable mountains, bottomless pits and lakes) and Resources (fuel crystals, ores, mud and stone), some Bots that do stuff, and some Factories for making more Bots. (Ro)Bots get to move around and are the things that get work done in the world. Each kind of Bot can do only one job. We'll talk about that in a bit.
