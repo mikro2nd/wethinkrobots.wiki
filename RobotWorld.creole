@@ -11,6 +11,7 @@ We imagine revealing the world gradually, layer by layer, as students become fam
 //My very strong intuition is that the platform should be written in the same programming language as the bots get scripted in. We want more adventurous students to be able to tear the lid off the box and poke around the inside.//
 
 = The World
+
 There's a world (a 2D plane). It contains Obstacles (impassable mountains, bottomless pits and lakes) and Resources (fuel crystals, ores, mud and stone), some Bots that do stuff, and some Factories for making more Bots. (Ro)Bots get to move around and are the things that get work done in the world. Each kind of Bot can do only one job. We'll talk about that in a bit.
 
 The world is a fixed size. If a Bot moves beyond the boundaries of the world, it falls off the edge of the world into space and is lost forever. This is called a "free launch".
@@ -27,11 +28,11 @@ Key Concept: **Obstacles**
 
 The world has many hazards:
 
-**Mountains** are steep, rocky and impassable. Bots cannot go over, under or through a Mountain. They have to go around.
+* **Mountains** are steep, rocky and impassable. Bots cannot go over, under or through a Mountain. They have to go around.
 
-**Lakes** are muddy and wet, and Bots cannot swim. They have to go around Lakes.
+* **Lakes** are muddy and wet, and Bots cannot swim. They have to go around Lakes.
 
-**Bottomless Pits** are holes in the ground that are... well... *bottomless*. If I were bottomless I'd have to wear smaller pants! If a Bot falls into (moves into) a Pit, they die and vanish from the world forever. Beyond the edges of the world is effectively a Bottomless Pit.
+* **Bottomless Pits** are holes in the ground that are... well... *bottomless*. If I were bottomless I'd have to wear smaller pants! If a Bot falls into (moves into) a Pit, they die and vanish from the world forever. Beyond the edges of the world is effectively a Bottomless Pit.
 
 Key Concept: **Time**
 
@@ -49,7 +50,7 @@ Factories need a supply of of Resources before they can make Bots. To make a new
 
 = Bots
 
-Bots also need energy to move about and do their work. They run off rechargeable batteries, so from time to time, whenever their batteries are running low, they need to return to the ``EnergyFactory`` to recharge. If you let a bot's batteries run *too* low, they'll run out of energy before they can reach the ``EnergyFactory`` and get stranded on the plains of BotsWana, unable to move, and they die. (Later on we'll introduce a way to rescue them, but for now they simply become dead lumps of metal and are no longer part of the game except as obstacles that other bots have to go around.)
+Bots also need energy to move about and do their work. They run off rechargeable batteries, so from time to time, whenever their batteries are running low, they need to return to the ``EnergyFactory`` to recharge. If you let a bot's batteries run //too// low, they'll run out of energy before they can reach the ``EnergyFactory`` and get stranded on the plains of BotsWana, unable to move, and they die. (Later on we'll introduce a way to rescue them, but for now they simply become dead lumps of metal and are no longer part of the game except as obstacles that other bots have to go around.)
 
 Do we need to mention that 2 Bots cannot both occupy the same location at the same time? They can't.
 
@@ -65,9 +66,9 @@ Bots can only see a limited distance in front/around of them. They can only move
 
 = Resources
 
-**Energy Crystals** are fuel for Energy Factories. No fuel, no energy. No energy, no recharging batteries.
+* **Energy Crystals** are fuel for Energy Factories. No fuel, no energy. No energy, no recharging batteries.
 
-**Ores** are refined into metals and other materials used by the various Bot Factories to make new Bots. We don't need to know *how* the Factories work. All we need to know is that we feed Ores into a Factory, and new Bots come out on demand.
+* **Ores** are refined into metals and other materials used by the various Bot Factories to make new Bots. We don't need to know *how* the Factories work. All we need to know is that we feed Ores into a Factory, and new Bots come out on demand.
 
 //We'll refine the working of Factories as part of the... heh, heh, ReFactoring! Later on, too, we'll deplete the Ore stocks of a Factory as it makes Bots.//
 
@@ -75,7 +76,7 @@ At first we don't know where Ores and Energy Crystals can be found. They're unde
 
 //Miners can only transport a very limited quantity at a time, and it takes energy to do so. Later we'll introduce ``Transporters`` that can move larger quantities more economically. The teaching purpose: specialisation — one class, one job.//
 
-**Mud** and **Stone** are needed for constructing new Factories. The construction is done by specialised ``BuilderBot``s, but it will be quite some time before we're able to do all that. **Mud** is found at the edge of a Lake, and must be collected by a ``Miner``. **Stone** gets dug out of Mountains, and can also only be done by a ``Miner``.
+* **Mud** and **Stone** are needed for constructing new Factories. The construction is done by specialised ``BuilderBot``s, but it will be quite some time before we're able to do all that. **Mud** is found at the edge of a Lake, and must be collected by a ``Miner``. **Stone** gets dug out of Mountains, and can also only be done by a ``Miner``.
 
 = Prax
 
