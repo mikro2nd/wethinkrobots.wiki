@@ -82,11 +82,15 @@ At first we don't know where Ores and Energy Crystals can be found. They're unde
 Practical exercises for students.
 
 == Prax 1
+
 You find yourself in charge of just one little ``Explorer`` standing next to the ``ExplorerFactory`` that made it, in a large world. The world contains several Obstacles, but you don't know where they are. Your mission: to explore the world and see what you can find...
-*Use a world with lots of obstacles to keep it interesting. Basically you shouldn't be able to move more than a couple of klicks without coming across an obstacle.* 
-*~~Do we reveal the world (visually) as bots discover stuff — Fog of War style — or do we require students to build their own maps, and later (maybe) endow bots with memory?~~ We reveal the world (visually) as bots discover stuff — Fog of War style.*
+
+//Use a world with lots of obstacles to keep it interesting. Basically you shouldn't be able to move more than a couple of klicks without coming across an obstacle.//
+
+//~~Do we reveal the world (visually) as bots discover stuff — Fog of War style — or do we require students to build their own maps, and later (maybe) endow bots with memory?~~ We reveal the world (visually) as bots discover stuff — Fog of War style.//
 
 Controlling an ``Explorer`` Bot:
+
 At first your ``Explorer`` understands only a few messages:
 
 * ``move``: causes the Bot to move 1 klick forward. A Bot uses 0.01% of its battery energy to move 1 klick. Bots can only move forward, and can see a cone of vision up to 3 klicks ahead.
@@ -98,21 +102,31 @@ At first your ``Explorer`` understands only a few messages:
 Sensors don't work while the Bot is moving.
 
 Activity:
+
 At each timestep you'll be able to give your ``Explorer`` just one, single command: move, turn, turn sensors on or off. You can change your mind as many times as you like about what message to send to your Bot, but only the last one you choose will be sent when you click the "Next Turn" button. 
+
 Move your Bot around the world and see how much of it you can discover.
+
 Keep exploring until you find a Mountain or a Lake. Try to get your Bot to move onto/through the Obstacle.
 
 Activity:
+
 We've lied to you... There are actually a couple more messages an Explorer understands. How can you discover what those are? 
-*Methods for initiating/terminating recharge; alive/dead status; ...anything else?... An invitation to poke around inside the platform; a way of saying that the box is open.*
 
-#### Prax 2
-*State management; parameterised methods.*
+//Methods for initiating/terminating recharge; alive/dead status; ...anything else?... An invitation to poke around inside the platform; a way of saying that the box is open.//
+
+== Prax 2
+
+//State management; parameterised methods.//
+
 Adds a ``speed`` message to the Bot that determines how many klicks a Bot moves per klock. Max speed is 8 klicks. This means that Bots can move further than they can see. Beware the Pits!
-*Not sure...*
 
-#### Prax 3
-*Classes 'n' instances*
+//Not sure...//
+
+== Prax 3
+
+//Classes 'n' instances//
+
 It's not only Bots that respond to messages, Factories do, too.
 ``Factory`` messages:
 
@@ -124,29 +138,36 @@ Note that you don't *have* to create a new Bot just because a Factory is ready t
 
 ``Explorer`` Bots also get another message they can understand:
 
-* colour: sets the display colour of the Bot. *From a predefined, limited set of colours. Only affects display/presentation.* 
-
+* ``colour``: sets the display colour of the Bot. //From a predefined, limited set of colours. Only affects display/presentation.//
 
 Activity:
+
 Have the ``ExplorerFactory`` create several bots. Move them around, exploring the world. Set them to move at different speeds.
 
-#### Prax 4
-*Add an ``EnergyFactory`` and a ``MinerFactory``; introduce resource requirements for Bot Factories; create a ``Miner``; have it harvest discovered resources and return them to appropriate Factories. All manual! We're talking about classes, behaviours and instance-state. Make that explicit.*
+== Prax 4
 
-#### Prax 5
-Add a meta-command allowing us to line up a sequence of messages that get sent to a Bot one klock at a time. *Sequence; subroutine. Downside is bots might fall into Pits because there's no intelligence there yet.*
+//Add an ``EnergyFactory`` and a ``MinerFactory``; introduce resource requirements for Bot Factories; create a ``Miner``; have it harvest discovered resources and return them to appropriate Factories. All manual! We're talking about classes, behaviours and instance-state. Make that explicit.//
 
-#### Interlude
+== Prax 5
+
+Add a meta-command allowing us to line up a sequence of messages that get sent to a Bot one klock at a time. //Sequence; subroutine. Downside is bots might fall into Pits because there's no intelligence there yet.//
+
+== Interlude
+
 Even with subroutines, moving Bots around 'by hand' is pretty tedious. We need our Bots to get smarter...
-*Now we start students programming/scripting new behaviour into the system.*
 
-#### Prax 6
-Add Bot::isObstacleInView message and an ``if`` structure. Now we can stop Bots from falling down holes and driving off the edge of the world.
+//Now we start students programming/scripting new behaviour into the system.//
 
-#### Prax 7
+== Prax 6
+
+Add ``Bot::isObstacleInView`` message and an ``if`` structure. Now we can stop Bots from falling down holes and driving off the edge of the world.
+
+== Prax 7
+
 Loops. Students add a method ``Bot::moveTo`` composed of other methods.
 
-#### Interlude
+== Interlude
+
 So far we've introduced
 
 * classes and instances
@@ -160,9 +181,11 @@ So far we've introduced
 	* method parameterisation (arguments)
 
 Time to talk about all that explicitly.
-*Next we'll move on to objects interacting, sending messages to each other rather than relying on messages coming from the user.*
 
-#### Prax n
+//Next we'll move on to objects interacting, sending messages to each other rather than relying on messages coming from the user.//
+
+== Prax n
+
 The world starts out with a selection of Obstacles and:
 
 * a single ``EnergyFactory``
@@ -171,4 +194,4 @@ The world starts out with a selection of Obstacles and:
 
 Your task, should you choose to accept it, is to make the ``ExplorerBot`` move around the world searching for Resources. You tell Bots (and other objects) what to do by sending them messages.
 
-*Then we can add Observer pattern!*
+//Then we can add Observer pattern!//
