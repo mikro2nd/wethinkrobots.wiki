@@ -1,0 +1,174 @@
+= Overview
+
+//Comments in italics are "Notes To Self" and not part of the description of the [[RobotWorld]].//
+
+The platform is a playground for some robots, where robots can be commanded/scripted to explore the world, discover resources and exploit them. We imagine that the finding and using resources could potentially become competitive in a multi-player world.
+
+We imagine revealing the world gradually, layer by layer, as students become familiar with the basic programming constructs that the world introduces to them at each stage.
+
+*Easter Eggs. There should be Easter Eggs!*
+
+*My very strong intuition is that the platform should be written in the same programming language as the bots get scripted in. We want more adventurous students to be able to tear the lid off the box and poke around the inside.*
+
+= The World
+There's a world (a 2D plane). It contains Obstacles (impassable mountains, bottomless pits and lakes) and Resources (fuel crystals, ores, mud and stone), some Bots that do stuff, and some Factories for making more Bots. (Ro)Bots get to move around and are the things that get work done in the world. Each kind of Bot can do only one job. We'll talk about that in a bit.
+
+The world is a fixed size. If a Bot moves beyond the boundaries of the world, it falls off the edge of the world into space and is lost forever. This is called a "free launch".
+
+Key Concept: **Location**
+
+Bots, factories and obstacles all occupy some space in the world: they have a **Location** and a **Size**.
+
+//Description of coord system, location and size, unit of distance = klick.//
+
+//Resources: stone gets mined from mountains (and could eventually deplete the mountain, turning it into a Lake), mud gets mined from lake-edges (and too much mining could turn the lake into a bottomless pit), fuel crystals and ores must be mined, can be detected by Explorers.//
+
+Key Concept: **Obstacles**
+
+The world has many hazards:
+
+**Mountains** are steep, rocky and impassable. Bots cannot go over, under or through a Mountain. They have to go around.
+
+**Lakes** are muddy and wet, and Bots cannot swim. They have to go around Lakes.
+
+**Bottomless Pits** are holes in the ground that are... well... *bottomless*. If I were bottomless I'd have to wear smaller pants! If a Bot falls into (moves into) a Pit, they die and vanish from the world forever. Beyond the edges of the world is effectively a Bottomless Pit.
+
+Key Concept: **Time**
+
+Time passes in steps: each step is called a *klock* or *klock-cycle*. So we say things like, "A Bot can move 2 klicks per klock," or "It takes a Factory 20 Klocks to make a new Bot". Klick, klock, klick, klock.
+
+= Factories
+
+A factory can make only one kind of Bot. So an ``ExplorerFactory`` produces only ``Explorer`` Bots, a ``BuilderFactory`` produces only ``Builder`` Bots, a ``MinerFactory produces only Miners`` and so on.
+
+Factories need a supply of of Resources before they can make Bots. To make a new ``Explorer`` an ``ExplorerFactory`` needs supplies of ores (which it refines into metals that it then uses to build new bots) and fuel crystals. All factories need energy in order to work (no loadshedding allowed!) and they get energy by being connected to an ``EnergyFactory``.
+
+//Initially we'll give the world a special class of Factory that has limitless resource stocks so that we don't immediately have to introduce mining, many bot types, etc. Baby steps...//
+
+//Later on introduce the notion of variable sized recharge zones for Energy Factories. Hint: If you can make a sufficiently large recharge zones, bots can work in the zone without needing to stop for a recharge. Competitive advantage!//
+
+= Bots
+
+Bots also need energy to move about and do their work. They run off rechargeable batteries, so from time to time, whenever their batteries are running low, they need to return to the ``EnergyFactory`` to recharge. If you let a bot's batteries run *too* low, they'll run out of energy before they can reach the ``EnergyFactory`` and get stranded on the plains of BotsWana, unable to move, and they die. (Later on we'll introduce a way to rescue them, but for now they simply become dead lumps of metal and are no longer part of the game except as obstacles that other bots have to go around.)
+
+Do we need to mention that 2 Bots cannot both occupy the same location at the same time? They can't.
+
+//How big is a Bot?//
+
+Bots connect to an ``EnergyFactory`` by standing next to the factory. Just like your phone, they don't recharge instantly, but take a while to charge their batteries.
+
+Initially Bots know almost nothing about the world they find themselves in. They start out knowing only their own location, and they start out next to the Factory that manufactured them.
+
+Bots can only see a limited distance in front/around of them. They can only move forward one *klick* at a time, and they can turn in any direction.
+
+//I'm a little nervous about this 'any direction' thing. Makes collision detection more complex.//
+
+= Resources
+
+**Energy Crystals** are fuel for Energy Factories. No fuel, no energy. No energy, no recharging batteries.
+
+**Ores** are refined into metals and other materials used by the various Bot Factories to make new Bots. We don't need to know *how* the Factories work. All we need to know is that we feed Ores into a Factory, and new Bots come out on demand.
+
+//We'll refine the working of Factories as part of the... heh, heh, ReFactoring! Later on, too, we'll deplete the Ore stocks of a Factory as it makes Bots.//
+
+At first we don't know where Ores and Energy Crystals can be found. They're under the ground, and have to first be discovered by an ``ExplorerBot`` which has the necessary sensors to detect them. Once we know where Energy Crystals and Ores are, they have to be mined and transported to a Factory before they're useful. Only ``Miners`` (a kind of Bot) can do that.
+
+//Miners can only transport a very limited quantity at a time, and it takes energy to do so. Later we'll introduce ``Transporters`` that can move larger quantities more economically. The teaching purpose: specialisation — one class, one job.//
+
+**Mud** and **Stone** are needed for constructing new Factories. The construction is done by specialised ``BuilderBot``s, but it will be quite some time before we're able to do all that. **Mud** is found at the edge of a Lake, and must be collected by a ``Miner``. **Stone** gets dug out of Mountains, and can also only be done by a ``Miner``.
+
+= Prax
+
+Practical exercises for students.
+
+== Prax 1
+You find yourself in charge of just one little ``Explorer`` standing next to the ``ExplorerFactory`` that made it, in a large world. The world contains several Obstacles, but you don't know where they are. Your mission: to explore the world and see what you can find...
+*Use a world with lots of obstacles to keep it interesting. Basically you shouldn't be able to move more than a couple of klicks without coming across an obstacle.* 
+*~~Do we reveal the world (visually) as bots discover stuff — Fog of War style — or do we require students to build their own maps, and later (maybe) endow bots with memory?~~ We reveal the world (visually) as bots discover stuff — Fog of War style.*
+
+Controlling an ``Explorer`` Bot:
+At first your ``Explorer`` understands only a few messages:
+
+* ``move``: causes the Bot to move 1 klick forward. A Bot uses 0.01% of its battery energy to move 1 klick. Bots can only move forward, and can see a cone of vision up to 3 klicks ahead.
+* ``turn``: causes the Bot to turn 90°.
+* ``sensorsOn`` : your bot switches on its radars, sonars, laser-scanners, subatomic seismometers and gamma-ray graviton detectors, and searches the area around immediately it for resources. 
+* ``sensorsOff`` : having its sensors on consumes an ``ExplorerBot``'s battery power, so it's a good idea to switch them off when they're not in use.
+* ``batteryLevel`` : this message reports how much charge the bot's batteries have left. Battery level is reported as a percentage (0% to 100%) and may contain fractions like "73.2592%"
+
+Sensors don't work while the Bot is moving.
+
+Activity:
+At each timestep you'll be able to give your ``Explorer`` just one, single command: move, turn, turn sensors on or off. You can change your mind as many times as you like about what message to send to your Bot, but only the last one you choose will be sent when you click the "Next Turn" button. 
+Move your Bot around the world and see how much of it you can discover.
+Keep exploring until you find a Mountain or a Lake. Try to get your Bot to move onto/through the Obstacle.
+
+Activity:
+We've lied to you... There are actually a couple more messages an Explorer understands. How can you discover what those are? 
+*Methods for initiating/terminating recharge; alive/dead status; ...anything else?... An invitation to poke around inside the platform; a way of saying that the box is open.*
+
+#### Prax 2
+*State management; parameterised methods.*
+Adds a ``speed`` message to the Bot that determines how many klicks a Bot moves per klock. Max speed is 8 klicks. This means that Bots can move further than they can see. Beware the Pits!
+*Not sure...*
+
+#### Prax 3
+*Classes 'n' instances*
+It's not only Bots that respond to messages, Factories do, too.
+``Factory`` messages:
+
+* ``new``: create a new Bot if the Factory can. In this version of the world an ``ExplorerFactory`` can turn out a new ``Explorer`` only once every 20 klicks.
+* ``canCreateABot``: queries a Factory to check whether it is ready/able to create a new Bot
+* ``timeToReady``: *needs a better name* tells us how many clicks must go by before this Factory will be ready to create another new Bot.
+
+Note that you don't *have* to create a new Bot just because a Factory is ready to do that. Having to manage too many Bots at once can be a chore, and having too many Bots in a small world means they'll start obstructing one another and the whole exploration becomes bogged down in a traffic jam.
+
+``Explorer`` Bots also get another message they can understand:
+
+* colour: sets the display colour of the Bot. *From a predefined, limited set of colours. Only affects display/presentation.* 
+
+
+Activity:
+Have the ``ExplorerFactory`` create several bots. Move them around, exploring the world. Set them to move at different speeds.
+
+#### Prax 4
+*Add an ``EnergyFactory`` and a ``MinerFactory``; introduce resource requirements for Bot Factories; create a ``Miner``; have it harvest discovered resources and return them to appropriate Factories. All manual! We're talking about classes, behaviours and instance-state. Make that explicit.*
+
+#### Prax 5
+Add a meta-command allowing us to line up a sequence of messages that get sent to a Bot one klock at a time. *Sequence; subroutine. Downside is bots might fall into Pits because there's no intelligence there yet.*
+
+#### Interlude
+Even with subroutines, moving Bots around 'by hand' is pretty tedious. We need our Bots to get smarter...
+*Now we start students programming/scripting new behaviour into the system.*
+
+#### Prax 6
+Add Bot::isObstacleInView message and an ``if`` structure. Now we can stop Bots from falling down holes and driving off the edge of the world.
+
+#### Prax 7
+Loops. Students add a method ``Bot::moveTo`` composed of other methods.
+
+#### Interlude
+So far we've introduced
+
+* classes and instances
+	* behaviours
+	* instantiation
+* instance state *though* *we've not said what happens to Bots that fall down holes or off the edge...* 
+* algorithm abstractions:
+	* sequence
+	* subroutines
+	* flow control
+	* method parameterisation (arguments)
+
+Time to talk about all that explicitly.
+*Next we'll move on to objects interacting, sending messages to each other rather than relying on messages coming from the user.*
+
+#### Prax n
+The world starts out with a selection of Obstacles and:
+
+* a single ``EnergyFactory``
+* a single ``ExplorerBot``
+* a single ``FuelCrystalMiner``
+
+Your task, should you choose to accept it, is to make the ``ExplorerBot`` move around the world searching for Resources. You tell Bots (and other objects) what to do by sending them messages.
+
+*Then we can add Observer pattern!*
