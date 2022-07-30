@@ -1,7 +1,7 @@
-*Is this the real life?*
-*Is this just fantasy...*
+//Is this the real life? \\
+Is this just fantasy...//
 
-We have... *feelings!*... about how people get taught to programme, and we have some hypotheses about how to go about fixing that. Our strategy is to approach the problem incrementally and in a test-driven fashion.
+We have... feelings... about how people get taught to programme, and we have some hypotheses about how to go about fixing that. Our strategy is to approach the problem incrementally and in a test-driven fashion.
 
 This is just a space set out the principles by which we wish to work, and to perhaps write how we might envision
 a white-box, open platform in which people can playfully learn to programme, objects-first.
@@ -10,6 +10,6 @@ Starting Points
 
 * [[WhatsTheProblem]]?
 * What are the [[AttributesOfALearningPlatform]]?
-* ...and, when you first open the box, what does the [[RobotWorld]] actually let people *do*?
+* ...and, when you first open the box, what does the [[RobotWorld]] actually let people //do//?
 * There are a bunch of [[OtherPlatforms]] that have similar aims to ours. What might we learn from them?
 * And then there are a bunch of [[OtherPeople]] thinking deeply about this challenge.
