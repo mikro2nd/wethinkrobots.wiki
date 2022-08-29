@@ -30,7 +30,7 @@ The world has many hazards:
 
 * **Mountains** are steep, rocky and impassable. Bots cannot go over, under or through a Mountain. They have to go around.
 
-* **Lakes** are muddy and wet, and Bots cannot swim. They have to go around Lakes.
+* **Lakes** are muddy and wet, and Bots cannot swim. They have to go around Lakes. Or sink.
 
 * **Bottomless Pits** are holes in the ground that are... well... *bottomless*. If I were bottomless I'd have to wear smaller pants! If a Bot falls into (moves into) a Pit, they die and vanish from the world forever. Beyond the edges of the world is effectively a Bottomless Pit.
 
